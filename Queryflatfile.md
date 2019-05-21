@@ -1,5 +1,3 @@
-# Queryflatfile
-
 [![Build Status](https://travis-ci.org/soosyze/queryflatfile.svg?branch=master)](https://travis-ci.org/soosyze/queryflatfile "Travis")
 [![Coverage Status](https://coveralls.io/repos/github/soosyze/queryflatfile/badge.svg?branch=master)](https://coveralls.io/github/soosyze/queryflatfile?branch=master "Coveralls")
 [![GitHub](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/soosyze/queryflatfile/blob/master/LICENSE "LICENSE")
@@ -196,16 +194,16 @@ CREATE TABLE `role` (
 
 Requête en PHP avec QueryFlatFile :
 ```php
-$bdd->createTable('user', function(Queryflatfile\TableBuilder $table){
+$bdd->createTable('user', function (Queryflatfile\TableBuilder $table) {
     $table->increments('id')
           ->string('name', 100)
           ->string('firstname', 100)->nullable();
 });
-$bdd->createTable('user_role', function(Queryflatfile\TableBuilder $table){
+$bdd->createTable('user_role', function (Queryflatfile\TableBuilder $table) {
     $table->integer('id_user')
           ->integer('id_role');
 });
-$bdd->createTable('role', function(Queryflatfile\TableBuilder $table){
+$bdd->createTable('role', function (Queryflatfile\TableBuilder $table) {
     $table->increments('id')
           ->string('labelle', 100);
 });
@@ -250,8 +248,7 @@ MODIFY `name` `other`
 
 Requête en PHP avec QueryFlatFile :
 ```php
-$bdd->alterTable('user', function (TableBuilder $table)
-{
+$bdd->alterTable('user', function (TableBuilder $table) {
     $table->renameColumn('name', 'other');
 });
 ```
@@ -266,8 +263,7 @@ ADD `country` VARCHAR(100)
 
 Requête en PHP avec QueryFlatFile :
 ```php
-$bdd->alterTable('user', function (TableBuilder $table)
-{
+$bdd->alterTable('user', function (TableBuilder $table) {
     $table->string('country', 100);
 });
 ```
@@ -282,8 +278,7 @@ MODIFY `country` VARCHAR(255)
 
 Requête en PHP avec QueryFlatFile :
 ```php
-$bdd->alterTable('user', function (TableBuilder $table)
-{
+$bdd->alterTable('user', function (TableBuilder $table) {
     $table->string('country', 255)->modify();
 });
 ```
@@ -298,8 +293,7 @@ DROP `country`
 
 Requête en PHP avec QueryFlatFile :
 ```php
-$bdd->alterTable('user', function (TableBuilder $table)
-{
+$bdd->alterTable('user', function (TableBuilder $table) {
     $table->dropColumn('country');
 });
 ```
@@ -472,7 +466,7 @@ La fonction where standard peut-être utilisé avec les opérateurs suivants :
 * `not like` ne correspond pas au modèle (condition sensible à la case),
 * `not ilike` ne correspond pas au modèle (condition non sensible à la case).
 
-Les opérateurs de la fonction where sont insensibles à la case (`like` peut s'écrire `LIKE`, `Like`, `LiKe`, `LIke`...)
+Les opérateurs de la fonction where sont insensibles à la case (`like` peut s'écrire `LIKE`, `Like`, `LiKe`, `LIke`...)  :+1:
 
 ### Where equals
 
@@ -1003,7 +997,7 @@ Vous pouvez également introduire une fonction anonyme pour afiner les condition
 ```php
 $request->select('id', 'name', 'firstname')
     ->from('user')
-    ->leftJoin('user_role', function($query){
+    ->leftJoin('user_role', function ($query) {
         $query->where('id', '=', 'user_role.id_user');
         // Ajout de condition dans la fonction
     })
@@ -1060,6 +1054,7 @@ Requête en PHP avec QueryFlatFile :
 $union = $request->select('name')
     ->from('user')
     ->between('id', 1, 5);
+
 $request2->select('name')
     ->from('user')
     ->unionAll($union)
