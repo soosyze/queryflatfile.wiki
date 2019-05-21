@@ -8,9 +8,9 @@
 Queryflatfile est un framework de base de données NoSQL écrit en PHP qui stocke les données par défaut au format JSON (flat file). L'objectif est de pouvoir manipuler des données contenues dans des fichiers de la même façon dont ont manipule les données avec le langage SQL.
 
 # Sommaire
-* [Requirements](/README.md#requirements)
-* [Installation](/README.md#installation)
-* [Fonctions](/README.md#fonctions)
+* [Requirements](#requirements)
+* [Installation](#installation)
+* [Fonctions](#fonctions)
 * [Usage](/README.md#usage)
   * [Initialisation](/README.md#initialisation)
   * [Create table](/README.md#create-table)
